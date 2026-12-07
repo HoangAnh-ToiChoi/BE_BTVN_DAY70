@@ -10,6 +10,7 @@ Mỗi task đo tối đa 3 lần. Ghi 1 dòng sau mỗi lần đo.
 | T3 | 2 | Đạt | Sửa validate.js: safeParse(req[source] || {}). Đủ ca: POST không file 400 "Vui lòng upload ảnh sản phẩm"; name=A price=0 422 có errors.name + errors.price; gallery không file 400; gallery 6 file 400 "Sai tên field hoặc vượt quá số file cho phép"; field avatar 400 cùng message; PATCH 999999 và abc 404; PATCH 1 body rỗng 422 errors.body; PATCH sản phẩm thật (price=200000, oldImageUrl, multipart, không file) 200, imageUrl=oldImageUrl, stock giữ 7; DELETE không query 422 errors.publicId. Upload thật (POST 201, gallery 200, PATCH có file, DELETE ok/not found): chờ key Cloudinary (.env đang trống) |
 | T4 | 1 | Đạt | File .txt (text/plain) vào POST /products → 400 "Chỉ chấp nhận ảnh jpeg, png, webp", server không crash (request sau vẫn trả 400 gallery); file png 4MB → 400 "File vượt quá dung lượng cho phép (tối đa 3MB)" (LIMIT_FILE_SIZE, đo được dù chưa có key vì Multer chặn trước khi upload xong) |
 | T5 | 1 | Đạt | Đã có README.md (mô tả, cách chạy, bảng 4 API, bảng status code, kết quả đo) và CLAUDE.md; progress.md có đủ dòng T1-T4 |
+| Review | 1 | Đạt | Opus đo lại độc lập 18 ca (cổng 3070 vì 3000 đang bận): POST/gallery/PATCH/DELETE đúng status + body như đề; PATCH sản phẩm thật trong DB (multipart và JSON) 200, giữ ảnh cũ, field không gửi giữ nguyên. Sửa: message 3MB lấy từ MAX_FILE_SIZE, tách dòng adapter trong libs/prisma.js. Upload thật chờ key Cloudinary (không key → 500 "Lỗi server") |
 
 ## Bị chặn
 
