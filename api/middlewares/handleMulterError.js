@@ -1,10 +1,13 @@
 const multer = require("multer");
+const { MAX_FILE_SIZE } = require("../configs/upload");
+
+const MAX_FILE_SIZE_MB = MAX_FILE_SIZE / 1024 / 1024;
 
 function handleMulterError(err, req, res, next) {
   if (err instanceof multer.MulterError) {
     switch (err.code) {
       case "LIMIT_FILE_SIZE":
-        return res.status(400).json({ message: "File vượt quá dung lượng cho phép (tối đa 3MB)" });
+        return res.status(400).json({ message: `File vượt quá dung lượng cho phép (tối đa ${MAX_FILE_SIZE_MB}MB)` });
       case "LIMIT_FILE_COUNT":
         return res.status(400).json({ message: "Vượt quá số file cho phép" });
       case "LIMIT_UNEXPECTED_FILE":
