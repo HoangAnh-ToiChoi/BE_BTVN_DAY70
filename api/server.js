@@ -6,6 +6,8 @@ const app = express();
 
 app.use(express.json());
 
+app.use("/products", require("./routes/product.route"));
+
 app.use(handleMulterError);
 
 app.listen(process.env.PORT, function () {
