@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma/client"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Product {
+  id          Int     @id @default(autoincrement())
+  name        String  @db.VarChar(100)
+  price       Float
+  stock       Int     @default(0)
+  description String? @db.VarChar(500)
+  imageUrl    String  @db.VarChar(500)
+
+  @@map("products")
+}
